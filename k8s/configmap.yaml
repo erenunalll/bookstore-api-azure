@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bookstore-config
+  namespace: bookstoredb
+data:
+  HOST: "0.0.0.0"
+  PORT: "5000"

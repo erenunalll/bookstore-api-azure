@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bookstore-api
+  namespace: bookstoredb
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bookstore-api
+  template:
+    metadata:
+      labels:
+        app: bookstore-api
+    spec:
+      containers:
+      - name: bookstore-api
+        image: erenk8sacr.azurecr.io/samples/bookstore-api:latest
+        imagePullPolicy: Always
+        ports:
+          - containerPort: 5000
+        envFrom:
+          - configMapRef:
+              name: bookstore-config
+        env:
+          - name: MONGO_URI
+            value: "mongodb://admin:admin@mongo-service:27017/?authSource=admin"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 250m
+            memory: 256Mi
